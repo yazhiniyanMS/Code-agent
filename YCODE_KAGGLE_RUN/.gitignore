@@ -1,0 +1,15 @@
+# Run outputs and bundles are never committed: checkpoints and datasets are large binaries, and run state is per machine.
+checkpoints/
+state/
+kaggle_datasets/
+evaluation/*/
+evaluation/*.json
+logs/*.csv
+logs/run.log
+logs/sanity_logs/
+logs/*_round_*_train.log
+SHA256SUMS
+*.out
+# default output folders when train.py runs outside Kaggle from this directory
+YCODE_KAGGLE_RUN_OUT/
+_ycode_work/
