@@ -69,3 +69,20 @@ the harness from the start and are recovered with it.
 * The uncommitted desktop-workspace changes on `claude/unified-workspace`: never pushed (no such remote branch), not in the transcript.
 
 The author's own manuscript draft of 17 Nov 2026 is in the author's Google Drive and was never part of the lost data.
+
+## Verification in the new container (2026-12-03)
+
+Environment: Python 3.13.18, torch 2.15.0 (PyPI wheel; the PyTorch CPU index is blocked here), 4 CPU cores, no GPU.
+
+| Check | Result |
+| --- | --- |
+| Harness tests (`pytest YCODE_KAGGLE_RUN/tests`) on the committed code | **43 passed, 0 failed** (26 unit, 10 pipeline integration, 7 recovery); `logs/local_test_run.log` |
+| Repository tests (`pytest tests`) | **481 passed, 1 failed, 2 skipped** (27 min). Skips: no `huggingface_hub`, no CUDA. The failure, `test_assist.py::test_docs_answers_for_builtins_stdlib_and_keywords`, expects Python 3.11's `zip` docstring ("Yield tuples"); Python 3.13's reads "The zip object yields n-length tuples". Nothing under `ycode/` or `tests/` was changed. |
+| End-to-end smoke (`train.py --smoke`: tiny CPU model, real evaluator on 3 items per set) | all phases complete, exit 0; export load-test of `best` and `latest` passed; source model unchanged |
+| Sanity check on the shipped `models/ycode-lm-v4` (`train.py --sanity-only --config config/cpu_v4_restart.json`) | **PASSED**, all 10 checks, incl. checkpoint save + verify-by-loading and resume to the exact step (16); loss 1.241 -> 0.696 over 12 steps. Measured 184 tokens/s while two test suites shared the 4 cores (612 tokens/s was measured alone on the old container) |
+| Tokenizer | `models/ycode-lm-v4` and `models/ycode-lm-v5` both embed the recorded tokenizer (sha256 `7079ff7b`, 8,192 tokens) |
+| Bundle builder on the shipped v5 | 107 files, 3.05 GB; `model.pt` sha256 `68fe1ce8...` equals the recorded shipped v5 |
+| Notebook | regenerated, 7 cells, all code cells parse |
+
+No training run was started in the new container: a clean restart needs a machine that stays up (this environment has replaced its
+container repeatedly). Start it with `scripts/train.py` and `config/cpu_v4_restart.json` (CPU) or the Kaggle notebook (GPU).
