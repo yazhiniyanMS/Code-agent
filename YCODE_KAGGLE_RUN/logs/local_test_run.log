@@ -1,0 +1,212 @@
+...........................................                              [100%]
+==================================== PASSES ====================================
+__________________ test_full_run_sanity_slots_and_early_stop ___________________
+----------------------------- Captured stdout call -----------------------------
+[2026-12-03 01:23:04Z] environment: {"python": "3.13.18", "torch": "2.15.0+cu132", "cuda_version": "13.2", "device": "cpu"} gpus=[] ram=16.5 GB
+[2026-12-03 01:23:11Z] sanity check of candidate cpu-tiny (test)
+[2026-12-03 01:23:14Z] latest checkpoint saved and verified (step 4, 0.01 GB)
+[2026-12-03 01:23:17Z] sanity cpu-tiny: PASSED
+[2026-12-03 01:23:25Z] evaluating the baseline /tmp/pytest-of-root/pytest-2/test_full_run_sanity_slots_and0/model ...
+[2026-12-03 01:23:31Z] [main] round 1: arm production, lr 2e-05, 6 steps, from model
+[2026-12-03 01:23:57Z] latest checkpoint saved and verified (step 6, 0.01 GB)
+[2026-12-03 01:23:57Z] best checkpoint updated (metric 5, step 6)
+[2026-12-03 01:23:57Z] [main] round 2: arm production, lr 2e-05, 6 steps, from cur
+[2026-12-03 01:24:20Z] latest checkpoint saved and verified (step 12, 0.01 GB)
+[2026-12-03 01:24:20Z] periodic checkpoint step_12 saved; kept ['step_12']
+[2026-12-03 01:24:21Z] best checkpoint updated (metric 7, step 12)
+[2026-12-03 01:24:21Z] [main] round 3: arm production, lr 2e-05, 6 steps, from cur
+[2026-12-03 01:24:44Z] latest checkpoint saved and verified (step 18, 0.01 GB)
+[2026-12-03 01:24:44Z] [main] round 4: arm production, lr 2e-05, 6 steps, from cur
+[2026-12-03 01:25:02Z] latest checkpoint saved and verified (step 24, 0.01 GB)
+[2026-12-03 01:25:02Z] periodic checkpoint step_24 saved; kept ['step_24']
+[2026-12-03 01:25:02Z] early stopping: the selection metric has not improved
+_______________ test_restart_skips_finished_phases_and_continues _______________
+----------------------------- Captured stdout call -----------------------------
+[2026-12-03 01:25:04Z] environment: {"python": "3.13.18", "torch": "2.15.0+cu132", "cuda_version": "13.2", "device": "cpu"} gpus=[] ram=16.5 GB
+[2026-12-03 01:25:12Z] evaluating the baseline /tmp/pytest-of-root/pytest-2/test_restart_skips_finished_ph0/model ...
+[2026-12-03 01:25:18Z] sanity check of candidate cpu-tiny (test)
+[2026-12-03 01:25:29Z] latest checkpoint saved and verified (step 4, 0.01 GB)
+[2026-12-03 01:25:34Z] sanity cpu-tiny: PASSED
+[2026-12-03 01:25:41Z] [main] round 1: arm production, lr 2e-05, 6 steps, from model
+[2026-12-03 01:26:07Z] latest checkpoint saved and verified (step 6, 0.01 GB)
+[2026-12-03 01:26:07Z] best checkpoint updated (metric 6, step 6)
+[2026-12-03 01:26:07Z] [main] round 2: arm production, lr 2e-05, 6 steps, from cur
+[2026-12-03 01:26:36Z] latest checkpoint saved and verified (step 12, 0.01 GB)
+[2026-12-03 01:26:37Z] periodic checkpoint step_12 saved; kept ['step_12']
+[2026-12-03 01:26:37Z] best checkpoint updated (metric 7, step 12)
+[2026-12-03 01:26:37Z] restoring from checkpoint slot latest
+[2026-12-03 01:26:46Z] restoring from checkpoint slot latest
+[2026-12-03 01:26:46Z] [main] round 3: arm production, lr 2e-05, 6 steps, from latest
+[2026-12-03 01:27:04Z] latest checkpoint saved and verified (step 18, 0.01 GB)
+________ test_nonfinite_loss_stops_round_and_keeps_verified_checkpoint _________
+----------------------------- Captured stdout call -----------------------------
+[2026-12-03 01:27:04Z] environment: {"python": "3.13.18", "torch": "2.15.0+cu132", "cuda_version": "13.2", "device": "cpu"} gpus=[] ram=16.5 GB
+[2026-12-03 01:27:12Z] evaluating the baseline /tmp/pytest-of-root/pytest-2/test_nonfinite_loss_stops_roun0/model ...
+[2026-12-03 01:27:19Z] sanity check of candidate cpu-tiny (test)
+[2026-12-03 01:27:26Z] latest checkpoint saved and verified (step 4, 0.01 GB)
+[2026-12-03 01:27:31Z] sanity cpu-tiny: PASSED
+[2026-12-03 01:27:38Z] [main] round 1: arm production, lr 2e-05, 6 steps, from model
+[2026-12-03 01:27:51Z] latest checkpoint saved and verified (step 6, 0.01 GB)
+[2026-12-03 01:27:58Z] [main] round 2: arm production, lr nan, 6 steps, from cur
+[2026-12-03 01:28:00Z] [main] round 2 FAILED (error); weights stay at the last verified checkpoint
+[2026-12-03 01:28:07Z] [main] round 2: arm production, lr nan, 6 steps, from cur
+[2026-12-03 01:28:09Z] [main] round 2 FAILED (error); weights stay at the last verified checkpoint
+________________ test_corrupted_latest_is_detected_and_not_used ________________
+----------------------------- Captured stdout call -----------------------------
+[2026-12-03 01:28:09Z] environment: {"python": "3.13.18", "torch": "2.15.0+cu132", "cuda_version": "13.2", "device": "cpu"} gpus=[] ram=16.5 GB
+[2026-12-03 01:28:17Z] evaluating the baseline /tmp/pytest-of-root/pytest-2/test_corrupted_latest_is_detec0/model ...
+[2026-12-03 01:28:24Z] sanity check of candidate cpu-tiny (test)
+[2026-12-03 01:28:31Z] latest checkpoint saved and verified (step 4, 0.01 GB)
+[2026-12-03 01:28:38Z] sanity cpu-tiny: PASSED
+[2026-12-03 01:28:44Z] [main] round 1: arm production, lr 2e-05, 6 steps, from model
+[2026-12-03 01:29:08Z] latest checkpoint saved and verified (step 6, 0.01 GB)
+[2026-12-03 01:29:09Z] best checkpoint updated (metric 6, step 6)
+[2026-12-03 01:29:09Z] [main] round 2: arm production, lr 2e-05, 6 steps, from cur
+[2026-12-03 01:29:25Z] latest checkpoint saved and verified (step 12, 0.01 GB)
+[2026-12-03 01:29:25Z] periodic checkpoint step_12 saved; kept ['step_12']
+[2026-12-03 01:29:25Z] best checkpoint updated (metric 7, step 12)
+[2026-12-03 01:29:26Z] checkpoint slot latest is not usable: /tmp/pytest-of-root/pytest-2/test_corrupted_latest_is_detec0/out/checkpoints/latest: model-00001-of-00001.pt does not match its recorded hash
+[2026-12-03 01:29:26Z] checkpoint slot latest is not usable: /tmp/pytest-of-root/pytest-2/test_corrupted_latest_is_detec0/out/checkpoints/latest: model-00001-of-00001.pt does not match its recorded hash
+______________ test_periodic_pruning_only_after_new_one_verified _______________
+----------------------------- Captured stdout call -----------------------------
+[2026-12-03 01:29:27Z] periodic checkpoint step_10 saved; kept ['step_10']
+[2026-12-03 01:29:28Z] periodic checkpoint step_20 saved; kept ['step_10', 'step_20']
+[2026-12-03 01:29:28Z] periodic checkpoint step_30 saved; kept ['step_20', 'step_30']
+_____________________ test_wall_clock_stops_before_budget ______________________
+----------------------------- Captured stdout call -----------------------------
+[2026-12-03 01:29:28Z] environment: {"python": "3.13.18", "torch": "2.15.0+cu132", "cuda_version": "13.2", "device": "cpu"} gpus=[] ram=16.5 GB
+[2026-12-03 01:29:35Z] sanity check of candidate cpu-tiny (test)
+[2026-12-03 01:29:43Z] latest checkpoint saved and verified (step 4, 0.01 GB)
+[2026-12-03 01:29:51Z] sanity cpu-tiny: PASSED
+[2026-12-03 01:29:58Z] evaluating the baseline /tmp/pytest-of-root/pytest-2/test_wall_clock_stops_before_b0/model ...
+[2026-12-03 01:29:58Z] wall-clock budget reached: stopping before the next round
+[2026-12-03 01:29:58Z] STOPPED: no checkpoint to evaluate
+_ test_pretraining_stage_builds_licensed_corpus_and_hands_best_checkpoint_to_sft _
+----------------------------- Captured stdout call -----------------------------
+[2026-12-03 01:29:58Z] environment: {"python": "3.13.18", "torch": "2.15.0+cu132", "cuda_version": "13.2", "device": "cpu"} gpus=[] ram=16.5 GB
+[2026-12-03 01:30:06Z] preparing the pretraining corpus (<= 1 MB) ...
+[2026-12-03 01:30:06Z]   corpus: Collecting code from /tmp/pytest-of-root/pytest-2/test_pretraining_stage_builds_0/stdlib, /tmp/pytest-of-root/pytest-2/test_pretraining_stage_builds_0/site ...
+[2026-12-03 01:30:07Z]   corpus:   17 files, 0.3 MB of code
+[2026-12-03 01:30:07Z]   corpus:   325 instruction examples
+[2026-12-03 01:30:07Z]   corpus: Reusing tokenizer /tmp/pytest-of-root/pytest-2/test_pretraining_stage_builds_0/work/tokenizer.json (vocab 8192)
+[2026-12-03 01:30:07Z]   corpus: Encoding pretraining corpus ...
+[2026-12-03 01:30:07Z]   corpus:   train 88,902 tokens, val 1,771 tokens
+[2026-12-03 01:30:07Z]   corpus: Wrote dataset to /tmp/pytest-of-root/pytest-2/test_pretraining_stage_builds_0/work/data_pre
+[2026-12-03 01:30:07Z] evaluating the baseline /tmp/pytest-of-root/pytest-2/test_pretraining_stage_builds_0/model ...
+[2026-12-03 01:30:14Z] sanity check of candidate cpu-tiny (test)
+[2026-12-03 01:30:17Z] latest checkpoint saved and verified (step 4, 0.01 GB)
+[2026-12-03 01:30:20Z] sanity cpu-tiny: PASSED
+[2026-12-03 01:30:20Z] [pretrain] round 1: lr 0.0001, 6 steps, from model
+[2026-12-03 01:30:24Z] latest checkpoint saved and verified (step 6, 0.01 GB)
+[2026-12-03 01:30:24Z] [pretrain] round 2: lr 0.0001, 6 steps, from cur_pre
+[2026-12-03 01:30:29Z] latest checkpoint saved and verified (step 12, 0.01 GB)
+[2026-12-03 01:30:29Z] pretraining finished: best bits/byte 3.0245874292675254 (baseline 99.0); instruction tuning starts from the pretrained checkpoint
+[2026-12-03 01:30:37Z] [main] round 1: arm production, lr 2e-05, 6 steps, from pretrain_best
+[2026-12-03 01:30:40Z] latest checkpoint saved and verified (step 18, 0.01 GB)
+___________ test_pretraining_that_does_not_beat_baseline_is_not_used ___________
+----------------------------- Captured stdout call -----------------------------
+[2026-12-03 01:30:40Z] environment: {"python": "3.13.18", "torch": "2.15.0+cu132", "cuda_version": "13.2", "device": "cpu"} gpus=[] ram=16.5 GB
+[2026-12-03 01:30:48Z] preparing the pretraining corpus (<= 1 MB) ...
+[2026-12-03 01:30:48Z]   corpus: Collecting code from /tmp/pytest-of-root/pytest-2/test_pretraining_that_does_not0/stdlib, /tmp/pytest-of-root/pytest-2/test_pretraining_that_does_not0/site ...
+[2026-12-03 01:30:48Z]   corpus:   17 files, 0.3 MB of code
+[2026-12-03 01:30:48Z]   corpus:   325 instruction examples
+[2026-12-03 01:30:48Z]   corpus: Reusing tokenizer /tmp/pytest-of-root/pytest-2/test_pretraining_that_does_not0/work/tokenizer.json (vocab 8192)
+[2026-12-03 01:30:48Z]   corpus: Encoding pretraining corpus ...
+[2026-12-03 01:30:48Z]   corpus:   train 88,902 tokens, val 1,771 tokens
+[2026-12-03 01:30:48Z]   corpus: Wrote dataset to /tmp/pytest-of-root/pytest-2/test_pretraining_that_does_not0/work/data_pre
+[2026-12-03 01:30:48Z] evaluating the baseline /tmp/pytest-of-root/pytest-2/test_pretraining_that_does_not0/model ...
+[2026-12-03 01:30:55Z] sanity check of candidate cpu-tiny (test)
+[2026-12-03 01:30:58Z] latest checkpoint saved and verified (step 4, 0.01 GB)
+[2026-12-03 01:31:01Z] sanity cpu-tiny: PASSED
+[2026-12-03 01:31:01Z] [pretrain] round 1: lr 0.0001, 6 steps, from model
+[2026-12-03 01:31:51Z] latest checkpoint saved and verified (step 6, 0.01 GB)
+[2026-12-03 01:31:51Z] [pretrain] round 2: lr 0.0001, 6 steps, from cur_pre
+[2026-12-03 01:32:37Z] latest checkpoint saved and verified (step 12, 0.01 GB)
+[2026-12-03 01:32:38Z] pretraining finished: best bits/byte 3.0245874292675254 (baseline 0.01); instruction tuning starts from the original model
+_____________ test_pretraining_is_skipped_cleanly_without_a_corpus _____________
+----------------------------- Captured stdout call -----------------------------
+[2026-12-03 01:32:38Z] environment: {"python": "3.13.18", "torch": "2.15.0+cu132", "cuda_version": "13.2", "device": "cpu"} gpus=[] ram=16.5 GB
+[2026-12-03 01:32:45Z] sanity check of candidate cpu-tiny (test)
+[2026-12-03 01:32:55Z] latest checkpoint saved and verified (step 4, 0.01 GB)
+[2026-12-03 01:33:00Z] sanity cpu-tiny: PASSED
+[2026-12-03 01:33:08Z] evaluating the baseline /tmp/pytest-of-root/pytest-2/test_pretraining_is_skipped_cl0/model ...
+[2026-12-03 01:33:14Z] [main] round 1: arm production, lr 2e-05, 6 steps, from model
+[2026-12-03 01:33:35Z] latest checkpoint saved and verified (step 6, 0.01 GB)
+[2026-12-03 01:33:35Z] best checkpoint updated (metric 6, step 6)
+[2026-12-03 01:33:35Z] [main] round 2: arm production, lr 2e-05, 6 steps, from cur
+[2026-12-03 01:34:05Z] latest checkpoint saved and verified (step 12, 0.01 GB)
+[2026-12-03 01:34:05Z] periodic checkpoint step_12 saved; kept ['step_12']
+[2026-12-03 01:34:05Z] [main] round 3: arm production, lr 2e-05, 6 steps, from cur
+[2026-12-03 01:34:29Z] latest checkpoint saved and verified (step 18, 0.01 GB)
+[2026-12-03 01:34:29Z] early stopping: the selection metric has not improved
+________ test_mirror_copies_state_and_verified_checkpoint_then_restores ________
+----------------------------- Captured stdout call -----------------------------
+[2026-12-03 01:34:31Z] mirror: checkpoint latest (step 7) copied to /tmp/pytest-of-root/pytest-2/test_mirror_copies_state_and_v0/durable/checkpoint; 48.79 GB free
+[2026-12-03 01:34:31Z] mirror: state copied; checkpoint step 7 already on disk
+[2026-12-03 01:34:31Z] restored /tmp/pytest-of-root/pytest-2/test_mirror_copies_state_and_v0/durable -> /tmp/pytest-of-root/pytest-2/test_mirror_copies_state_and_v0/run
+__________________ test_mirror_respects_the_free_space_floor ___________________
+----------------------------- Captured stdout call -----------------------------
+[2026-12-03 01:34:31Z] mirror skipped: copying 0.00 GB of state would leave less than 1000000000.0 GB free
+______________________ test_mirror_skips_a_corrupted_slot ______________________
+----------------------------- Captured stdout call -----------------------------
+[2026-12-03 01:34:32Z] mirror: state copied; no verified checkpoint yet
+____________ test_hourly_periodic_checkpoints_follow_the_wall_clock ____________
+----------------------------- Captured stdout call -----------------------------
+[2026-12-03 01:34:33Z] periodic checkpoint step_2 saved; kept ['step_2']
+________ test_benchmark_runs_every_12_hours_and_compares_with_baseline _________
+----------------------------- Captured stdout call -----------------------------
+[2026-12-03 01:34:33Z] scheduled benchmark 1 of latest at 12.0 h ...
+[2026-12-03 01:34:33Z] benchmark 1: {'n': 1, 'elapsed_hours': 12.0, 'slot': 'latest', 'global_step': 0, 'selection_metric': 5, 'bench': 1, 'dev': 5, 'dev_clean': 5, 'unseen': 0, 'suite': 2}
+__________________ test_fresh_machine_rebuilds_scratch_inputs __________________
+----------------------------- Captured stdout call -----------------------------
+[2026-12-03 01:34:33Z] environment: {"python": "3.13.18", "torch": "2.15.0+cu132", "cuda_version": "13.2", "device": "cpu"} gpus=[] ram=16.5 GB
+[2026-12-03 01:34:41Z] resume: rebuilding the validation set in the new scratch directory
+____________ test_external_data_refused_without_permissive_licence _____________
+----------------------------- Captured stdout call -----------------------------
+[2026-12-03 01:34:52Z] external dataset x: licence 'GPL-3.0' is not on the allow-list; refused
+[2026-12-03 01:34:52Z] external dataset x: licence '' is not on the allow-list; refused
+=========================== short test summary info ============================
+PASSED tests/test_pipeline.py::test_full_run_sanity_slots_and_early_stop
+PASSED tests/test_pipeline.py::test_restart_skips_finished_phases_and_continues
+PASSED tests/test_pipeline.py::test_nonfinite_loss_stops_round_and_keeps_verified_checkpoint
+PASSED tests/test_pipeline.py::test_corrupted_latest_is_detected_and_not_used
+PASSED tests/test_pipeline.py::test_slot_replacement_is_atomic_and_old_slot_survives_failure
+PASSED tests/test_pipeline.py::test_periodic_pruning_only_after_new_one_verified
+PASSED tests/test_pipeline.py::test_wall_clock_stops_before_budget
+PASSED tests/test_pipeline.py::test_pretraining_stage_builds_licensed_corpus_and_hands_best_checkpoint_to_sft
+PASSED tests/test_pipeline.py::test_pretraining_that_does_not_beat_baseline_is_not_used
+PASSED tests/test_pipeline.py::test_pretraining_is_skipped_cleanly_without_a_corpus
+PASSED tests/test_recovery.py::test_mirror_copies_state_and_verified_checkpoint_then_restores
+PASSED tests/test_recovery.py::test_mirror_respects_the_free_space_floor
+PASSED tests/test_recovery.py::test_mirror_skips_a_corrupted_slot
+PASSED tests/test_recovery.py::test_hourly_periodic_checkpoints_follow_the_wall_clock
+PASSED tests/test_recovery.py::test_benchmark_runs_every_12_hours_and_compares_with_baseline
+PASSED tests/test_recovery.py::test_elapsed_time_survives_a_crash
+PASSED tests/test_recovery.py::test_fresh_machine_rebuilds_scratch_inputs
+PASSED tests/test_units.py::test_guard_clean_run_has_no_findings
+PASSED tests/test_units.py::test_guard_nan_loss_is_fatal
+PASSED tests/test_units.py::test_guard_loss_spike_and_grad_explosion_are_fatal
+PASSED tests/test_units.py::test_guard_small_noise_is_not_a_spike
+PASSED tests/test_units.py::test_guard_vanishing_gradient_is_a_warning
+PASSED tests/test_units.py::test_validation_degradation_and_overfitting
+PASSED tests/test_units.py::test_low_gpu_utilization_is_reported
+PASSED tests/test_units.py::test_early_stopper_uses_metric_not_epochs
+PASSED tests/test_units.py::test_planner_no_gpu_only_smoke_candidate
+PASSED tests/test_units.py::test_planner_t4_x2_prefers_fp16_fsdp_and_never_lion
+PASSED tests/test_units.py::test_planner_single_16gb_without_bf16_trains_top_layers_only
+PASSED tests/test_units.py::test_planner_large_bf16_gpu_tries_full_adamw_first
+PASSED tests/test_units.py::test_estimates_respect_memory_limit
+PASSED tests/test_units.py::test_steps_for_budget_from_measured_speed
+PASSED tests/test_units.py::test_suite_has_seven_categories_of_seven
+PASSED tests/test_units.py::test_suite_references_pass_and_wrong_code_fails
+PASSED tests/test_units.py::test_suite_source_constraints_are_enforced
+PASSED tests/test_units.py::test_arm_options_are_valid_generator_options
+PASSED tests/test_units.py::test_split_is_deterministic_and_disjoint
+PASSED tests/test_units.py::test_alpha_key_equates_renamed_code_and_ignores_docstrings
+PASSED tests/test_units.py::test_suite_leaks_finds_the_training_generators_copies
+PASSED tests/test_units.py::test_external_data_refused_without_permissive_licence
+PASSED tests/test_units.py::test_external_data_filters_duplicates_unparseable_and_heldout_copies
+PASSED tests/test_units.py::test_verdict_rule
+PASSED tests/test_units.py::test_scrub_removes_credentials
+PASSED tests/test_units.py::test_atomic_json_never_leaves_partial_file
+exit 0
