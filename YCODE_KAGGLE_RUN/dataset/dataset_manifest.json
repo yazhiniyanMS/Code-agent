@@ -1,0 +1,146 @@
+{
+  "evaluation_sets": {
+    "bench": {
+      "clean_items": 61,
+      "contaminated": [
+        "bugfix:total",
+        "write:dict_size",
+        "write:sum_of_cubes",
+        "write:total"
+      ],
+      "fingerprint": "c41681ec4ac20ed3ff3f5e19074f84804b391c6ebabc277d947495ffc27b14c0",
+      "items": 65
+    },
+    "dev": {
+      "clean_items": 44,
+      "contaminated": [
+        "bugfix:count_uppercase",
+        "bugfix:cube",
+        "bugfix:double_all",
+        "bugfix:is_negative",
+        "bugfix:smaller",
+        "write:above_six",
+        "write:below_two",
+        "write:count_uppercase",
+        "write:cube",
+        "write:double_all",
+        "write:is_negative",
+        "write:keep_gt5",
+        "write:keep_negative",
+        "write:longer_than_three",
+        "write:multiply_three_numbers",
+        "write:smaller",
+        "write:smallest_positive",
+        "write:weeks_to_days"
+      ],
+      "fingerprint": "b4b74aeae38725c94e45ed408ba2598bf0746776dbb79014b16f14fa50bdce8a",
+      "items": 62
+    },
+    "eval_version": "eval-v5.1-1",
+    "robust_version": "robust-v1",
+    "unseen": {
+      "clean_items": 53,
+      "contaminated": [],
+      "fingerprint": "6cbdf2425f1d8c084b94d1492a1e8162e271d1e998006b02ec529eeffd332399",
+      "items": 53
+    },
+    "unseen2": {
+      "clean_items": 71,
+      "contaminated": [],
+      "fingerprint": "f83b6af641dee9ef7aa979f11671160ab6e7a58481fde0bb32e95542eb034d39",
+      "items": 71
+    },
+    "unseen2_version": "unseen-v2",
+    "unseen_version": "unseen-v1"
+  },
+  "external": [],
+  "generator_options": {
+    "diverse": {
+      "basics_bugfix": 4,
+      "basics_write": 6,
+      "compose_bugfix": 1,
+      "compose_write": 3,
+      "contrast": 1,
+      "dedup": true,
+      "idioms_bugfix": 1,
+      "idioms_contrast": 1,
+      "idioms_io": 0.3,
+      "idioms_select": null,
+      "idioms_write": 2,
+      "novel_write": 1,
+      "replay": 0,
+      "spec_first": false
+    },
+    "production": {
+      "basics_bugfix": 4,
+      "basics_write": 6,
+      "compose_bugfix": 1,
+      "compose_write": 3,
+      "contrast": 1,
+      "novel_write": 1,
+      "replay": 0
+    }
+  },
+  "note": "pre-run manifest regenerated on 2026-12-03 during recovery; a real run recomputes it. No external dataset used.",
+  "sampled_rounds": [
+    {
+      "arm": "production",
+      "by_source": {
+        "legacy": 4380
+      },
+      "examples": 4380,
+      "round": 1,
+      "seed": 2001,
+      "suite_or_heldout_code_matches": 230
+    },
+    {
+      "arm": "production",
+      "by_source": {
+        "legacy": 4383
+      },
+      "examples": 4383,
+      "round": 2,
+      "seed": 2002,
+      "suite_or_heldout_code_matches": 225
+    },
+    {
+      "arm": "diverse",
+      "by_source": {
+        "curriculum": 2252,
+        "legacy": 4380
+      },
+      "examples": 6632,
+      "round": 1,
+      "seed": 2001,
+      "suite_or_heldout_code_matches": 271
+    },
+    {
+      "arm": "diverse",
+      "by_source": {
+        "curriculum": 2248,
+        "legacy": 4383
+      },
+      "examples": 6631,
+      "round": 2,
+      "seed": 2002,
+      "suite_or_heldout_code_matches": 263
+    }
+  ],
+  "seed_base": 2000,
+  "suite": {
+    "fingerprint": "c06b292b0d1902d58b7a52d27c14bde0845cd0e3a8f4c7e1d8002ac0b66e638d",
+    "items": 49,
+    "per_category": {
+      "A": 7,
+      "B": 7,
+      "C": 7,
+      "D": 7,
+      "E": 7,
+      "F": 7,
+      "G": 7
+    },
+    "suite": "ycode-kaggle-suite-v1"
+  },
+  "tokenizer_sha256": "7079ff7b8546a23c5416f8ae08adcb636ec69da4c14cd964114f12cee9745341",
+  "validation_seed": 9001
+}

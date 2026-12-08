@@ -1,0 +1,14 @@
+{
+  "experiment_id": "ycode-cpu-v4-restart",
+  "candidates": [
+    {"id": "cpu-v4-lion-bf16",
+     "model": {"name": "ycode-lm-v4", "params": 100047616, "n_layer": 34, "n_embd": 512, "block": 1024},
+     "device": "cpu", "precision": "bf16", "optimizer": "lion", "nproc": 0, "shard": false, "train_layers": null,
+     "batch_size": 4, "grad_accum": 1, "grad_checkpoint": true, "est_gb": null,
+     "why": "Lion, all 34 layers, bf16 autocast on CPU: the recipe used by the lost CPU run", "risks": ["CPU only"]}
+  ],
+  "skip_pilots": true, "pretrain_pilot": false, "pretrain_fraction": 0.05, "pretrain_max_mb": 150.0,
+  "pretrain_round_minutes": 25.0, "round_minutes": 20.0, "eval_every_rounds": 2,
+  "periodic_every_minutes": 60, "keep_periodic": 24, "checkpoint_budget_gb": 8.0, "reserve_minutes": 60,
+  "wall_clock_hours": 240, "patience": 4, "benchmark_every_hours": 12, "seed_base": 2000
+}
