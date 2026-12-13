@@ -494,6 +494,7 @@ def _raw_exercises(seed: int = 7) -> list[Exercise]:
 EQUIVALENT_KEYS = {
     ("agg", "sum", "nonzero", "id"): "bench total (adding zeros changes no sum)",
     ("agg", "sum", "nonzero", "cube"): "bench sum_of_cubes",
+    ("agg", "sum", "even", "abs"): "fresh sum_of_evens (differs only for negative even numbers)",
     ("agg", "min", "positive", "abs"): "dev smallest_positive (abs of a positive number is itself)",
     ("bin", "min"): "dev smaller ('the lesser of x and y')",
     ("list", "all", "mul", 2): "dev double_all ('every number multiplied by 2')",

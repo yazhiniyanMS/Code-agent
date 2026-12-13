@@ -15,7 +15,7 @@ def test_docs_answers_for_builtins_stdlib_and_keywords():
     assert "Return the number of items" in docs_answer("What does the len() function do?")
     assert "json.loads(" in docs_answer("how do I use json.loads")
     assert "os.path.join(" in docs_answer("Explain os.path.join")
-    assert "Yield tuples" in docs_answer("what does `zip` do?")
+    assert "tuples" in docs_answer("what does `zip` do?")  # wording differs across Python versions
     assert "(Python keyword)" in docs_answer("what is yield?")
     both = docs_answer("what is the difference between a list and a tuple")
     assert "mutable sequence" in both and "immutable sequence" in both
